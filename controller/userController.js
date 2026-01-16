@@ -1,5 +1,5 @@
-import PublicUserController from "./public/PublicUserController";
+const PublicUserController = require("./public/PublicUserController");
 
-export default {
-    PublicUserController
-}
+module.exports = {
+  PublicUserController,
+};

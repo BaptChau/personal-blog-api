@@ -1,10 +1,6 @@
-class PublicUserController {
+const getToken = (req, res) => {
+  const token = "some_generated_token";
+  res.json({ token });
+};
 
-    getToken(req, res) {
-        const token = "some_generated_token";
-        res.json({ token });
-    }
-    
-}
-
-export default new PublicUserController();
+module.exports = { getToken };

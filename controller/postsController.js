@@ -1,4 +1,4 @@
-export default {
-  AdminPostController: require('./admin/AdminPostController'),
-  PublicPostController: require('./public/PublicPostController')
-}
+module.exports = {
+  AdminPostController: require("./admin/AdminPostController"),
+  PublicPostController: require("./public/PublicPostController"),
+};

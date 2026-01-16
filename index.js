@@ -7,6 +7,8 @@ app.use(express.json())
 
 // Routes
 app.use('/api', require('./routes/postsRoutes'))
+app.use('/api', require('./routes/mainRoutes'))
+app.use('/api', require('./routes/userRoutes'))
 
 app.listen(port, () => {
   console.log(`Server is running at http://localhost:${port}`)

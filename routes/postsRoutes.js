@@ -5,23 +5,23 @@ const router = express.Router();
 
 
 router.get('/posts', (req, res) => {
-    controller.index(req, res);
+    controller.PublicPostController.index(req, res);
 });
 
 router.get('/posts/:id', (req, res) => {
-    controller.showPost(req, res);
+    controller.PublicPostController.showPost(req, res);
 });
 
 router.post('/posts', (req, res) => {
-    controller.createPost(req, res);
+    controller.AdminPostController.createPost(req, res);
 });
 
 router.delete('/posts/:id', (req, res) => {
-    controller.deletePost(req, res);
+    controller.AdminPostController.deletePost(req, res);
 });
 
 router.patch('/posts/:id', (req, res) => {
-    controller.updatePost(req, res);
+    controller.AdminPostController.updatePost(req, res);
 });
 
 module.exports = router;

@@ -1,4 +1,5 @@
 const controller = require('../controller/postsController');
+const auth = require('../middleware/auth');
 
 const express = require('express');
 const router = express.Router();
@@ -28,16 +29,18 @@ router.get('/posts/:id', (req, res) => {
     controller.PublicPostController.showPost(req, res);
 });
 
-router.post('/posts', requireAuth, (req, res) => {
-    controller.AdminPostController.createPost(req, res);
+router.use(auth);
+
+router.post('/posts', requireAuth, (req, res, next) => {
+    controller.AdminPostController.createPost(req, res, next);
 });
 
-router.delete('/posts/:id', requireAuth, (req, res) => {
-    controller.AdminPostController.deletePost(req, res);
+router.delete('/posts/:id', requireAuth, (req, res, next) => {
+    controller.AdminPostController.deletePost(req, res, next);
 });
 
-router.patch('/posts/:id', requireAuth, (req, res) => {
-    controller.AdminPostController.updatePost(req, res);
+router.patch('/posts/:id', requireAuth, (req, res, next) => {
+    controller.AdminPostController.updatePost(req, res, next);
 });
 
 module.exports = router;
